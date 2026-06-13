@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Stop-Process -Id 23160 -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Id 21848 -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(Start-Process -FilePath \"cmd.exe\" -ArgumentList \"/c cd /d `\"d:\\\\MY-Project\\\\Ecommerce-site-front-before-main-main\\\\Ecommerce-site-front-before-main-main\\\\backend`\" && npm start > backend.log 2>&1\" -WindowStyle Hidden)",
+      "Bash(curl -s \"http://localhost:5000/api/products?bestSeller=true&limit=5\")",
+      "PowerShell(Get-Process -Name node -ErrorAction SilentlyContinue | Where-Object { $_.WorkingSet -gt 30MB } | Select-Object Id, WorkingSet | Sort-Object WorkingSet -Descending | Select-Object -First 5)"
+    ]
+  }
+}
